@@ -1,0 +1,94 @@
+---
+// Tek proje sayfası: başlık, indirme kutusu, ekran görüntüleri, içindekiler ve Markdown gövdesi
+// (tanıtım, kurulum kılavuzu, kullanım kılavuzu, SSS).
+import { render } from 'astro:content';
+import Temel from '../../layouts/Temel.astro';
+import { projeleriGetir } from '../../lib/yardimci';
+
+export async function getStaticPaths() {
+  const projeler = await projeleriGetir();
+  return projeler.map((proje) => ({ params: { id: proje.id }, props: { proje } }));
+}
+
+const { proje } = Astro.props;
+const d = proje.data;
+const { Content, headings } = await render(proje);
+const icindekiler = headings.filter((h) => h.depth === 2);
+---
+
+<Temel baslik={d.baslik} aciklama={d.ozet} gorsel={d.kapak ?? d.ekranlar[0]?.gorsel}>
+  <article>
+    <header class="kap bas">
+      <a href="/projeler/" class="geri">← Projeler</a>
+      <div class="rozetler">
+        <span class={`rozet ${d.durum === 'Yayında' ? 'rozet-yesil' : ''}`}>{d.durum}</span>
+        {d.platform && <span class="rozet">{d.platform}</span>}
+      </div>
+      <h1>{d.baslik}</h1>
+      <p class="ozet soluk">{d.ozet}</p>
+
+      {(d.indirUrl || d.kaynakUrl) && (
+        <div class="indir">
+          {d.indirUrl && (
+            <a class="dugme buyuk" href={d.indirUrl} rel="nofollow">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" /></svg>
+              {d.indirEtiket}
+            </a>
+          )}
+          {d.kaynakUrl && <a class="dugme dugme-ikincil" href={d.kaynakUrl}>Kaynak kod</a>}
+          {d.indirNot && <p class="soluk not">{d.indirNot}</p>}
+        </div>
+      )}
+    </header>
+
+    {d.ekranlar.length > 0 && (
+      <section class="kap ekranlar" aria-label="Ekran görüntüleri">
+        {d.ekranlar.map((e) => (
+          <figure>
+            <a href={e.gorsel} target="_blank"><img src={e.gorsel} alt={e.aciklama ?? d.baslik} loading="lazy" /></a>
+            {e.aciklama && <figcaption class="soluk">{e.aciklama}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <div class="kap duzen">
+      {icindekiler.length > 2 && (
+        <nav class="icindekiler" aria-label="İçindekiler">
+          <p>İçindekiler</p>
+          <ul>{icindekiler.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="icerik govde">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Temel>
+
+<style>
+  .bas { padding-top: 2.5rem; }
+  .geri { text-decoration: none; font-size: 0.92rem; color: var(--metin-soluk); }
+  .rozetler { display: flex; gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
+  .ozet { font-size: 1.2rem; max-width: 60ch; margin: 0; }
+  .indir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
+  .buyuk { font-size: 1.05rem; padding: 0.9rem 1.6rem; }
+  .not { width: 100%; margin: 0.25rem 0 0; font-size: 0.88rem; }
+  .ekranlar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 70%); gap: 1rem; overflow-x: auto; margin-top: 3rem; padding-bottom: 0.75rem; scroll-snap-type: x mandatory; }
+  .ekranlar figure { margin: 0; scroll-snap-align: start; }
+  .ekranlar img { border-radius: 12px; border: 1px solid var(--cizgi); box-shadow: var(--golge); width: 100%; }
+  figcaption { font-size: 0.88rem; margin-top: 0.5rem; }
+  .duzen { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; margin-top: 3rem; }
+  .duzen:not(:has(.icindekiler)) { grid-template-columns: minmax(0, var(--yazi-genislik)); }
+  .icindekiler { position: sticky; top: 90px; align-self: start; font-size: 0.92rem; }
+  .icindekiler p { font-weight: 700; margin: 0 0 0.5rem; }
+  .icindekiler ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--cizgi); }
+  .icindekiler a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; color: var(--metin-soluk); text-decoration: none; }
+  .icindekiler a:hover { color: var(--vurgu); }
+  .govde { max-width: var(--yazi-genislik); }
+  @media (max-width: 860px) {
+    .duzen { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .icindekiler { position: static; }
+    .ekranlar { grid-auto-columns: 88%; }
+  }
+</style>

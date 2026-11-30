@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { proje: CollectionEntry<'projeler'> }
+const { proje } = Astro.props;
+const { baslik, ozet, durum, platform, kapak, etiketler } = proje.data;
+---
+
+<a class="kart" href={`/projeler/${proje.id}/`}>
+  <div class="kapak">
+    {kapak ? <img src={kapak} alt="" loading="lazy" /> : <span aria-hidden="true">{baslik.charAt(0)}</span>}
+  </div>
+  <div class="govde">
+    <div class="ust-satir">
+      <span class={`rozet ${durum === 'Yayında' ? 'rozet-yesil' : ''}`}>{durum}</span>
+      {platform && <span class="soluk kucuk">{platform}</span>}
+    </div>
+    <h3>{baslik}</h3>
+    <p class="soluk">{ozet}</p>
+    {etiketler.length > 0 && (
+      <ul class="etiketler">{etiketler.slice(0, 4).map((e) => <li>{e}</li>)}</ul>
+    )}
+  </div>
+</a>
+
+<style>
+  .kart { display: flex; flex-direction: column; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--kose); overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.15s, box-shadow 0.15s; height: 100%; }
+  .kart:hover { transform: translateY(-2px); box-shadow: var(--golge); color: inherit; }
+  .kapak { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--vurgu-zemin), var(--yuzey-2)); display: grid; place-items: center; border-bottom: 1px solid var(--cizgi); }
+  .kapak img { width: 100%; height: 100%; object-fit: cover; }
+  .kapak span { font-size: 3rem; font-weight: 800; color: var(--vurgu); opacity: 0.6; }
+  .govde { padding: 1.1rem 1.25rem 1.3rem; }
+  .ust-satir { display: flex; align-items: center; gap: 0.6rem; }
+  .kucuk { font-size: 0.85rem; }
+  h3 { margin: 0.6rem 0 0.3rem; font-size: 1.2rem; }
+  p { margin: 0; font-size: 0.95rem; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.9rem 0 0; }
+  .etiketler li { font-size: 0.78rem; color: var(--metin-soluk); background: var(--yuzey-2); padding: 0.1rem 0.5rem; border-radius: 6px; }
+</style>

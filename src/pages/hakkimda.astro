@@ -1,0 +1,50 @@
+---
+import Temel from '../layouts/Temel.astro';
+import profil from '../data/profil.json';
+
+const paragraflar = profil.hakkimda.split(/\n\s*\n/).filter(Boolean);
+const iletisim = [
+  { ad: 'E-posta', deger: profil.eposta, url: profil.eposta ? `mailto:${profil.eposta}` : '' },
+  { ad: 'GitHub', deger: profil.github.replace(/^https?:\/\//, ''), url: profil.github },
+  { ad: 'LinkedIn', deger: profil.linkedin.replace(/^https?:\/\//, ''), url: profil.linkedin },
+  { ad: 'Instagram', deger: profil.instagram.replace(/^https?:\/\//, ''), url: profil.instagram },
+].filter((i) => i.url);
+---
+
+<Temel baslik="Hakkımda">
+  <section class="kap-dar ust-bosluk">
+    <h1>Hakkımda</h1>
+    <div class="icerik">
+      {paragraflar.map((p) => <p>{p}</p>)}
+    </div>
+
+    {profil.uzmanliklar.length > 0 && (
+      <>
+        <h2>Neler yapıyorum</h2>
+        <ul class="uzmanlik">{profil.uzmanliklar.map((u) => <li>{u}</li>)}</ul>
+      </>
+    )}
+
+    {iletisim.length > 0 && (
+      <>
+        <h2>İletişim</h2>
+        <dl class="iletisim">
+          {iletisim.map((i) => (
+            <div><dt>{i.ad}</dt><dd><a href={i.url} rel="me noopener">{i.deger}</a></dd></div>
+          ))}
+        </dl>
+      </>
+    )}
+  </section>
+</Temel>
+
+<style>
+  .ust-bosluk { padding-top: 3.5rem; }
+  .icerik p { font-size: 1.1rem; }
+  .uzmanlik { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+  .uzmanlik li { padding: 0.35rem 0.85rem; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--yuzey); font-size: 0.92rem; }
+  .iletisim { margin: 0; }
+  .iletisim div { display: grid; grid-template-columns: 120px 1fr; padding: 0.6rem 0; border-bottom: 1px solid var(--cizgi); }
+  dt { color: var(--metin-soluk); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+</style>

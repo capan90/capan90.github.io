@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Temel from '../../layouts/Temel.astro';
+import { yazilariGetir, tarihYaz, okumaSuresi } from '../../lib/yardimci';
+import profil from '../../data/profil.json';
+
+export async function getStaticPaths() {
+  const yazilar = await yazilariGetir();
+  return yazilar.map((yazi) => ({ params: { id: yazi.id }, props: { yazi } }));
+}
+
+const { yazi } = Astro.props;
+const d = yazi.data;
+const { Content } = await render(yazi);
+const sure = okumaSuresi(yazi.body);
+---
+
+<Temel baslik={d.baslik} aciklama={d.aciklama} gorsel={d.kapak}>
+  <article class="kap-dar ust-bosluk">
+    <a href="/blog/" class="geri">← Blog</a>
+    <h1>{d.baslik}</h1>
+    <p class="meta soluk">
+      <time datetime={d.tarih.toISOString()}>{tarihYaz(d.tarih)}</time>
+      · {sure} dk okuma
+      {d.guncelleme && <> · Güncellendi: {tarihYaz(d.guncelleme)}</>}
+    </p>
+    {d.etiketler.length > 0 && <ul class="etiketler">{d.etiketler.map((e) => <li>{e}</li>)}</ul>}
+    {d.kapak && <img class="kapak" src={d.kapak} alt="" />}
+    <div class="icerik">
+      <Content />
+    </div>
+    <hr />
+    <p class="soluk">Yazan: <a href="/hakkimda/">{profil.ad}</a>. Diğer yazılar için <a href="/blog/">bloga</a> dön.</p>
+  </article>
+</Temel>
+
+<style>
+  .ust-bosluk { padding-top: 2.5rem; }
+  .geri { text-decoration: none; font-size: 0.92rem; color: var(--metin-soluk); }
+  h1 { margin-top: 1.5rem; font-size: clamp(1.8rem, 3vw + 1rem, 2.6rem); }
+  .meta { font-size: 0.92rem; margin: -0.25rem 0 1rem; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  .etiketler li { font-size: 0.8rem; color: var(--metin-soluk); background: var(--yuzey-2); padding: 0.1rem 0.55rem; border-radius: 6px; }
+  .kapak { border-radius: 12px; margin-bottom: 2rem; }
+</style>

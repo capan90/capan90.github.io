@@ -1,0 +1,20 @@
+---
+import Temel from '../../layouts/Temel.astro';
+import YaziSatiri from '../../components/YaziSatiri.astro';
+import { yazilariGetir } from '../../lib/yardimci';
+
+const yazilar = await yazilariGetir();
+---
+
+<Temel baslik="Blog" aciklama="Yapay zekâ ile yaptıklarım, keşfettiğim araçlar ve geliştirme notlarım.">
+  <section class="kap-dar ust-bosluk">
+    <h1>Blog</h1>
+    <p class="soluk aciklama">Yapay zekâ ile yaptıklarım, keşfettiğim araçlar ve geliştirme notlarım. <a href="/rss.xml">RSS ile takip et</a>.</p>
+    {yazilar.length === 0 ? <p class="soluk">Henüz yazı yok.</p> : yazilar.map((y) => <YaziSatiri yazi={y} />)}
+  </section>
+</Temel>
+
+<style>
+  .ust-bosluk { padding-top: 3.5rem; }
+  .aciklama { font-size: 1.1rem; margin-bottom: 1.5rem; }
+</style>

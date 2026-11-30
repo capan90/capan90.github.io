@@ -1,0 +1,30 @@
+---
+import profil from '../data/profil.json';
+
+const sosyal = [
+  { ad: 'GitHub', url: profil.github },
+  { ad: 'LinkedIn', url: profil.linkedin },
+  { ad: 'Instagram', url: profil.instagram },
+  { ad: 'E-posta', url: profil.eposta ? `mailto:${profil.eposta}` : '' },
+].filter((s) => s.url);
+const yil = new Date().getFullYear();
+---
+
+<footer class="alt">
+  <div class="kap alt-ic">
+    <p>© {yil} {profil.ad}</p>
+    <ul>
+      {sosyal.map((s) => <li><a href={s.url} rel="me noopener">{s.ad}</a></li>)}
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .alt { border-top: 1px solid var(--cizgi); margin-top: 5rem; padding: 2rem 0; color: var(--metin-soluk); font-size: 0.92rem; }
+  .alt-ic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .alt p { margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  a { color: var(--metin-soluk); text-decoration: none; }
+  a:hover { color: var(--vurgu); }
+</style>

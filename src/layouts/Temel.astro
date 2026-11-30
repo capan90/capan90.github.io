@@ -1,0 +1,47 @@
+---
+// Tüm sayfaların ortak iskeleti: başlık, üst menü, alt bilgi, SEO etiketleri.
+import '../styles/genel.css';
+import profil from '../data/profil.json';
+import Menu from '../components/Menu.astro';
+import AltBilgi from '../components/AltBilgi.astro';
+
+interface Props {
+  baslik?: string;
+  aciklama?: string;
+  gorsel?: string;
+}
+
+const { baslik, aciklama = profil.kisaTanitim, gorsel } = Astro.props;
+const tamBaslik = baslik ? `${baslik} · ${profil.ad}` : `${profil.ad} · ${profil.unvan}`;
+const adres = new URL(Astro.url.pathname, Astro.site);
+const gorselAdres = gorsel ? new URL(gorsel, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    <link rel="canonical" href={adres} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profil.ad} · Blog`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={adres} />
+    <meta property="og:locale" content="tr_TR" />
+    {gorselAdres && <meta property="og:image" content={gorselAdres} />}
+    <meta name="twitter:card" content={gorselAdres ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a class="ekran-okuyucu" href="#ana">İçeriğe geç</a>
+    <Menu />
+    <main id="ana">
+      <slot />
+    </main>
+    <AltBilgi />
+  </body>
+</html>

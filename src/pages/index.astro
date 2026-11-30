@@ -1,0 +1,61 @@
+---
+import Temel from '../layouts/Temel.astro';
+import ProjeKarti from '../components/ProjeKarti.astro';
+import YaziSatiri from '../components/YaziSatiri.astro';
+import profil from '../data/profil.json';
+import { projeleriGetir, yazilariGetir } from '../lib/yardimci';
+
+const projeler = (await projeleriGetir()).slice(0, 6);
+const yazilar = (await yazilariGetir()).slice(0, 3);
+---
+
+<Temel>
+  <section class="kap giris">
+    <p class="selam">Merhaba, ben {profil.ad} 👋</p>
+    <h1>{profil.slogan}</h1>
+    <p class="tanitim soluk">{profil.kisaTanitim}</p>
+    <div class="dugmeler">
+      <a class="dugme" href="/projeler/">Projelerime göz at</a>
+      <a class="dugme dugme-ikincil" href="/hakkimda/">Hakkımda</a>
+    </div>
+    {profil.uzmanliklar.length > 0 && (
+      <ul class="uzmanlik">{profil.uzmanliklar.map((u) => <li>{u}</li>)}</ul>
+    )}
+  </section>
+
+  <section class="kap bolum">
+    <div class="bolum-baslik">
+      <h2>Projeler</h2>
+      <a href="/projeler/">Tümü →</a>
+    </div>
+    <div class="izgara">
+      {projeler.map((p) => <ProjeKarti proje={p} />)}
+    </div>
+  </section>
+
+  {yazilar.length > 0 && (
+    <section class="kap bolum">
+      <div class="bolum-baslik">
+        <h2>Son yazılar</h2>
+        <a href="/blog/">Tümü →</a>
+      </div>
+      <div>{yazilar.map((y) => <YaziSatiri yazi={y} />)}</div>
+    </section>
+  )}
+</Temel>
+
+<style>
+  .giris { padding: 5rem 20px 3rem; }
+  .selam { font-weight: 600; color: var(--vurgu); margin: 0 0 0.75rem; }
+  h1 { max-width: 18ch; }
+  .tanitim { font-size: 1.15rem; max-width: 60ch; margin: 1.25rem 0 2rem; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .uzmanlik { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .uzmanlik li { font-size: 0.88rem; padding: 0.3rem 0.8rem; border: 1px solid var(--cizgi); border-radius: 999px; color: var(--metin-soluk); background: var(--yuzey); }
+  .bolum { margin-top: 3.5rem; }
+  .bolum-baslik { display: flex; align-items: baseline; justify-content: space-between; }
+  .bolum-baslik h2 { margin: 0 0 1.25rem; }
+  .bolum-baslik a { text-decoration: none; font-weight: 500; }
+  .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+  @media (max-width: 600px) { .giris { padding-top: 3rem; } }
+</style>

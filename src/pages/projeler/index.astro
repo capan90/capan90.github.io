@@ -1,0 +1,23 @@
+---
+import Temel from '../../layouts/Temel.astro';
+import ProjeKarti from '../../components/ProjeKarti.astro';
+import { projeleriGetir } from '../../lib/yardimci';
+
+const projeler = await projeleriGetir();
+---
+
+<Temel baslik="Projeler" aciklama="Geliştirdiğim uygulamalar: tanıtım, kurulum ve kullanım kılavuzları, indirme bağlantıları.">
+  <section class="kap ust-bosluk">
+    <h1>Projeler</h1>
+    <p class="soluk aciklama">Geliştirdiğim uygulamalar. Her birinin sayfasında ekran görüntüleri, kurulum ve kullanım kılavuzu ile indirme bağlantısı var.</p>
+    <div class="izgara">
+      {projeler.map((p) => <ProjeKarti proje={p} />)}
+    </div>
+  </section>
+</Temel>
+
+<style>
+  .ust-bosluk { padding-top: 3.5rem; }
+  .aciklama { font-size: 1.1rem; max-width: 60ch; margin-bottom: 2.5rem; }
+  .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+</style>

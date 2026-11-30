@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { tarihYaz } from '../lib/yardimci';
+
+interface Props { yazi: CollectionEntry<'blog'> }
+const { yazi } = Astro.props;
+---
+
+<article class="satir">
+  <time datetime={yazi.data.tarih.toISOString()} class="soluk">{tarihYaz(yazi.data.tarih)}</time>
+  <div>
+    <h3><a href={`/blog/${yazi.id}/`}>{yazi.data.baslik}</a>{yazi.data.taslak && <span class="rozet">Taslak</span>}</h3>
+    <p class="soluk">{yazi.data.aciklama}</p>
+  </div>
+</article>
+
+<style>
+  .satir { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--cizgi); }
+  time { font-size: 0.9rem; padding-top: 0.15rem; }
+  h3 { margin: 0 0 0.3rem; font-size: 1.15rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  h3 a { color: var(--metin); text-decoration: none; }
+  h3 a:hover { color: var(--vurgu); }
+  p { margin: 0; font-size: 0.95rem; }
+  @media (max-width: 600px) { .satir { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
