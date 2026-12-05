@@ -9,9 +9,9 @@ kapak: /gorseller/projeler/paketkanit/kapak.svg
 ekranlar:
   - gorsel: /gorseller/projeler/paketkanit/kapak.svg
     aciklama: Kayıt ekranı. Etiket okutulunca kayıt kendiliğinden başlar.
-indirUrl: https://github.com/capan90/PaketKanit-Surumler/releases/latest/download/PaketKanit-win-Setup.exe
+indirUrl: https://github.com/capan90/PaketKanit-Surumler/releases/download/v0.2.0-faz2.8/PaketKanit-faz2-Setup.exe
 indirEtiket: Windows için indir
-indirNot: Ücretsiz deneme kurulumu. Uygulama açılışta güncellemeleri kendisi indirir. Kullanım için lisans anahtarı gerekir.
+indirNot: Ücretsiz deneme kurulumu. Uygulama açılışta güncellemeleri kendisi indirir. Kullanım için lisans anahtarı gerekir; lisanssız da tanıtım modunda örnek verilerle denenebilir.
 ---
 
 ## Ne işe yarar?
@@ -28,6 +28,8 @@ Paketleyici yalnızca kargo etiketini okutur. Kayıt **anında** başlar, okutma
 - **Ürün kataloğu:** Okutulan ürünün adı ve görseli ekranda görünür.
 - **Arşiv:** Sipariş numarası veya tarihle kaydı bul, izle, klasörde göster.
 - **Sistem sağlığı:** Kamera, okuyucu, disk ve saat sapması sürekli kontrol edilir. Bir sorun olursa ekranda nedeniyle birlikte yazar.
+- **Kazandırdığı para:** İtirazla kurtarılan tutar ve bekleyen itirazlar İadeler sayfasında tek bakışta görünür.
+- **Tanıtım modu:** Kamera ve lisans olmadan, örnek verilerle uygulamayı gezebilirsin (masaüstündeki "PaketKanıt Tanıtım" kısayolu).
 - **Otomatik güncelleme:** Yeni sürümler açılışta kendiliğinden kurulur.
 
 ## Gereksinimler
@@ -41,10 +43,10 @@ Paketleyici yalnızca kargo etiketini okutur. Kayıt **anında** başlar, okutma
 
 ## Kurulum kılavuzu
 
-1. Yukarıdaki **Windows için indir** düğmesine tıkla. `PaketKanit-win-Setup.exe` dosyası iner.
+1. Yukarıdaki **Windows için indir** düğmesine tıkla. `PaketKanit-faz2-Setup.exe` dosyası iner.
 2. Dosyayı çalıştır. Windows "Bilgisayarınız korundu" uyarısı gösterirse **Ek bilgi → Yine de çalıştır** seç. Uygulama henüz kod imzalı olmadığı için bu uyarı normaldir.
 3. Kurulum birkaç saniyede biter ve PaketKanıt açılır. Masaüstüne kısayol eklenir.
-4. İlk açılışta ekranda **makine kimliği** görünür. Bu kimliği bana gönder, sana bu bilgisayara özel **lisans anahtarı** göndereyim. Anahtarı yapıştırınca uygulama hazır.
+4. İlk açılışta ekranda **makine kimliği** görünür. Bu kimliği bana gönder, sana bu bilgisayara özel **lisans anahtarı** göndereyim. Anahtarı yapıştırınca uygulama hazır. Önce bakmak istersen aynı pencerede **Lisansım yok, önce tanıtımı gör**'e tıkla.
 5. Ayarlar'dan kamerayı seç. Görüntü ekranda belirmeli.
 
 > Güncelleme için bir şey yapman gerekmez. Uygulama her açılışta yeni sürüm var mı diye bakar, varsa indirir ve sonraki açılışta kurar.
