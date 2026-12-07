@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>PaketKanıt Web Denemesi</title>
+    <script type="module" crossorigin src="./assets/index-D0l1MB6b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D3XGAOlh.css">
+  </head>
+  <body>
+    <header id="ust">
+      <span id="mod" class="rozet gonderim">GÖNDERİM</span>
+      <span id="kayitDurum" class="rozet bos">Kayıt yok</span>
+      <span id="etiketYazi"></span>
+      <span class="bosluk"></span>
+      <button id="btnBitir" disabled>Bitir</button>
+      <button id="btnMod">Mod değiştir</button>
+      <button id="btnArsiv">Arşiv</button>
+      <button id="btnOlcum">Ölçümler</button>
+      <button id="btnTamEkran">Tam ekran</button>
+    </header>
+
+    <main id="sahne">
+      <canvas id="onizleme"></canvas>
+      <video id="kamera" playsinline muted autoplay></video>
+      <div id="baslangic">
+        <h1>PaketKanıt Web Denemesi</h1>
+        <p>Kamera açılır, kargo etiketini okutunca kayıt okutmadan 5 saniye öncesinden başlar. Videolar bu cihazda tarayıcının özel alanına kaydedilir, hiçbir yere gönderilmez.</p>
+        <label>Kamera <select id="kameraSec"><option value="">Arka kamera / varsayılan</option></select></label>
+        <button id="btnBasla" class="birincil">Kamerayı başlat</button>
+        <p id="destek" class="kucuk"></p>
+      </div>
+      <div id="uyari" hidden></div>
+    </main>
+
+    <section id="alt">
+      <div id="paket">
+        <h2>Bu paket</h2>
+        <ul id="urunler"><li class="soluk">Ürün okutulmadı</li></ul>
+        <form id="elleForm">
+          <input id="elleEtiket" placeholder="Etiketi elle yaz (deneme)" autocomplete="off" />
+          <button>Okut</button>
+        </form>
+      </div>
+      <div id="odak" hidden>
+        <h2>Kamera</h2>
+        <div class="satir">
+          <button id="btnOdakOto">Otomatik odak</button>
+          <button id="btnOdakKilit">Odağı kilitle</button>
+          <button id="btnFener" hidden>Fener</button>
+        </div>
+        <label id="odakMesafeEtiket" hidden>Odak uzaklığı <input id="odakMesafe" type="range" /></label>
+        <p id="odakDurum" class="kucuk"></p>
+      </div>
+      <div id="olaylar">
+        <h2>Olaylar</h2>
+        <ol id="olayListe"></ol>
+      </div>
+    </section>
+
+    <dialog id="arsivPencere">
+      <h2>Arşiv <small class="kucuk" id="arsivOzet"></small></h2>
+      <video id="oynatici" controls playsinline hidden></video>
+      <table>
+        <thead><tr><th>Zaman</th><th>Mod</th><th>Etiket</th><th>Süre</th><th>Boyut</th><th>Ürün</th><th>Durum</th><th></th></tr></thead>
+        <tbody id="arsivListe"></tbody>
+      </table>
+      <form method="dialog"><button>Kapat</button></form>
+    </dialog>
+
+    <dialog id="olcumPencere">
+      <h2>Ölçümler</h2>
+      <pre id="olcumYazi"></pre>
+      <div class="satir">
+        <button id="btnKopyala" class="birincil">Sonuçları kopyala</button>
+        <form method="dialog"><button>Kapat</button></form>
+      </div>
+      <p class="kucuk">Deneme bitince "Sonuçları kopyala"ya basıp metni Claude'a yapıştır.</p>
+    </dialog>
+
+  </body>
+</html>

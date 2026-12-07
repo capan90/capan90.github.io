@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /deneme/
 
 Sitemap: https://capan90.github.io/sitemap-index.xml
