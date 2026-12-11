@@ -5,10 +5,20 @@ sira: 1
 durum: Yayında
 platform: Windows 10 / 11
 etiketler: [E-ticaret, Video kanıt, Barkod, Trendyol, Hepsiburada]
-kapak: /gorseller/projeler/paketkanit/kapak.svg
+kapak: /gorseller/projeler/paketkanit/kapak.jpg
 ekranlar:
-  - gorsel: /gorseller/projeler/paketkanit/kapak.svg
-    aciklama: Kayıt ekranı. Etiket okutulunca kayıt kendiliğinden başlar.
+  - gorsel: /gorseller/projeler/paketkanit/arsiv.webp
+    aciklama: Arşiv ekranı. Her gönderim ve iade, sipariş numarası ve süresiyle listelenir.
+  - gorsel: /gorseller/projeler/paketkanit/post-2-nasil-calisir.webp
+    aciklama: 3 adımda videolu kanıt. Barkod okuyucu gerekmez, kamera okur.
+  - gorsel: /gorseller/projeler/paketkanit/post-1-kutu-bos-geldi.webp
+    aciklama: '"Kutu boş geldi" denildiğinde, mühürlü gönderim videosu hazırdır.'
+  - gorsel: /gorseller/projeler/paketkanit/post-3-itiraz-paketi.webp
+    aciklama: Tek tıkla itiraz paketi. Pazaryeri kurallarına uygun dosyalar.
+  - gorsel: /gorseller/projeler/paketkanit/post-4-okuyucu-gerekmez.webp
+    aciklama: Eğik, buruşuk ya da uzaktaki etiket bile kamerayla okunur.
+  - gorsel: /gorseller/projeler/paketkanit/kurtarilan.webp
+    aciklama: İadeler sayfası. Kanıtla kurtarılan tutar tek bakışta (örnek veri).
 indirUrl: https://github.com/capan90/PaketKanit-Surumler/releases/download/v0.2.0-faz2.8/PaketKanit-faz2-Setup.exe
 indirEtiket: Windows için indir
 indirNot: Ücretsiz deneme kurulumu. Uygulama açılışta güncellemeleri kendisi indirir. Kullanım için lisans anahtarı gerekir; lisanssız da tanıtım modunda örnek verilerle denenebilir.
@@ -31,6 +41,32 @@ Paketleyici yalnızca kargo etiketini okutur. Kayıt **anında** başlar, okutma
 - **Kazandırdığı para:** İtirazla kurtarılan tutar ve bekleyen itirazlar İadeler sayfasında tek bakışta görünür.
 - **Tanıtım modu:** Kamera ve lisans olmadan, örnek verilerle uygulamayı gezebilirsin (masaüstündeki "PaketKanıt Tanıtım" kısayolu).
 - **Otomatik güncelleme:** Yeni sürümler açılışta kendiliğinden kurulur.
+
+## Nasıl görünüyor?
+
+<div class="demo-izgara">
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/1-etiketi-goster.mp4" poster="/gorseller/projeler/paketkanit/demo/1-etiketi-goster.webp" autoplay muted loop playsinline preload="none" aria-label="Etiketi gösterin, kayıt başlasın."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/2-yanlis-urun.mp4" poster="/gorseller/projeler/paketkanit/demo/2-yanlis-urun.webp" autoplay muted loop playsinline preload="none" aria-label="Yanlış ürün anında yakalanır."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/3-iade-modu.mp4" poster="/gorseller/projeler/paketkanit/demo/3-iade-modu.webp" autoplay muted loop playsinline preload="none" aria-label="Tek dokunuşla iade modu."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/4-itiraz-paketi.mp4" poster="/gorseller/projeler/paketkanit/demo/4-itiraz-paketi.webp" autoplay muted loop playsinline preload="none" aria-label="Tek tıkla itiraz paketi."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/5-muhurlu-kanit.mp4" poster="/gorseller/projeler/paketkanit/demo/5-muhurlu-kanit.webp" autoplay muted loop playsinline preload="none" aria-label="Tarih-saatli, SHA-256 ile mühürlü kanıt."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/6-egik-barkod.mp4" poster="/gorseller/projeler/paketkanit/demo/6-egik-barkod.webp" autoplay muted loop playsinline preload="none" aria-label="Eğik ya da buruşuk barkod da okunur."></video>
+  </figure>
+  <figure>
+    <video src="/gorseller/projeler/paketkanit/demo/7-arsivde-ara.mp4" poster="/gorseller/projeler/paketkanit/demo/7-arsivde-ara.webp" autoplay muted loop playsinline preload="none" aria-label="Arşivde sipariş numarasıyla saniyeler içinde bul."></video>
+  </figure>
+</div>
 
 ## Gereksinimler
 

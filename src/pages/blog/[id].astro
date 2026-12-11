@@ -13,9 +13,31 @@ const { yazi } = Astro.props;
 const d = yazi.data;
 const { Content } = await render(yazi);
 const sure = okumaSuresi(yazi.body);
+const adres = new URL(`/blog/${yazi.id}/`, Astro.site).href;
+const yapisalVeri = {
+  '@type': 'BlogPosting',
+  headline: d.baslik,
+  description: d.aciklama,
+  datePublished: d.tarih.toISOString(),
+  ...(d.guncelleme && { dateModified: d.guncelleme.toISOString() }),
+  ...(d.kapak && { image: new URL(d.kapak, Astro.site).href }),
+  ...(d.etiketler.length > 0 && { keywords: d.etiketler.join(', ') }),
+  inLanguage: 'tr-TR',
+  url: adres,
+  mainEntityOfPage: adres,
+  author: { '@id': new URL('/#kisi', Astro.site).href },
+};
 ---
 
-<Temel baslik={d.baslik} aciklama={d.aciklama} gorsel={d.kapak}>
+<Temel
+  baslik={d.baslik}
+  aciklama={d.aciklama}
+  gorsel={d.kapak}
+  tur="article"
+  yayinTarihi={d.tarih}
+  guncellemeTarihi={d.guncelleme}
+  yapisalVeri={yapisalVeri}
+>
   <article class="kap-dar ust-bosluk">
     <a href="/blog/" class="geri">← Blog</a>
     <h1>{d.baslik}</h1>

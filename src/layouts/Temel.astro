@@ -9,12 +9,49 @@ interface Props {
   baslik?: string;
   aciklama?: string;
   gorsel?: string;
+  /** Blog yazıları için 'article'; diğer sayfalar 'website'. */
+  tur?: 'website' | 'article';
+  yayinTarihi?: Date;
+  guncellemeTarihi?: Date;
+  /** Sayfaya özel yapılandırılmış veri (JSON-LD). Site geneli Person/WebSite verisi her sayfada zaten eklenir. */
+  yapisalVeri?: Record<string, unknown>;
 }
 
-const { baslik, aciklama = profil.kisaTanitim, gorsel } = Astro.props;
+const { baslik, aciklama = profil.kisaTanitim, gorsel, tur = 'website', yayinTarihi, guncellemeTarihi, yapisalVeri } = Astro.props;
 const tamBaslik = baslik ? `${baslik} · ${profil.ad}` : `${profil.ad} · ${profil.unvan}`;
 const adres = new URL(Astro.url.pathname, Astro.site);
-const gorselAdres = gorsel ? new URL(gorsel, Astro.site).href : undefined;
+// Sayfanın kendi görseli yoksa varsayılan paylaşım görseli (1200×630) kullanılır.
+const gorselAdres = new URL(gorsel ?? '/og-varsayilan.png', Astro.site).href;
+const siteAdres = new URL('/', Astro.site).href;
+
+// Site geneli yapılandırılmış veri: kişi (Person) ve site (WebSite).
+const sosyal = [profil.web, profil.github, profil.linkedin, profil.instagram].filter(Boolean);
+const siteVerisi = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteAdres}#kisi`,
+      name: profil.tamAd || profil.ad,
+      jobTitle: profil.unvan,
+      description: profil.kisaTanitim,
+      url: siteAdres,
+      ...(profil.eposta && { email: `mailto:${profil.eposta}` }),
+      ...(sosyal.length > 0 && { sameAs: sosyal }),
+      knowsAbout: profil.uzmanliklar,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteAdres}#site`,
+      url: siteAdres,
+      name: profil.ad,
+      inLanguage: 'tr-TR',
+      publisher: { '@id': `${siteAdres}#kisi` },
+    },
+  ],
+};
+// JSON'u <script> içine güvenle gömmek için '<' kaçırılır.
+const json = (veri: unknown) => JSON.stringify(veri).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -28,13 +65,18 @@ const gorselAdres = gorsel ? new URL(gorsel, Astro.site).href : undefined;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${profil.ad} · Blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tur} />
+    <meta property="og:site_name" content={profil.ad} />
     <meta property="og:title" content={tamBaslik} />
     <meta property="og:description" content={aciklama} />
     <meta property="og:url" content={adres} />
     <meta property="og:locale" content="tr_TR" />
-    {gorselAdres && <meta property="og:image" content={gorselAdres} />}
-    <meta name="twitter:card" content={gorselAdres ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={gorselAdres} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {yayinTarihi && <meta property="article:published_time" content={yayinTarihi.toISOString()} />}
+    {guncellemeTarihi && <meta property="article:modified_time" content={guncellemeTarihi.toISOString()} />}
+    <script type="application/ld+json" set:html={json(siteVerisi)} />
+    {yapisalVeri && <script type="application/ld+json" set:html={json({ '@context': 'https://schema.org', ...yapisalVeri })} />}
   </head>
   <body>
     <a class="ekran-okuyucu" href="#ana">İçeriğe geç</a>

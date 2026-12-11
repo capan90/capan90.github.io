@@ -91,12 +91,14 @@ collections:
         file: src/data/profil.json
         fields:
           - { name: ad, label: Ad, widget: string }
+          - { name: tamAd, label: Tam ad, widget: string, required: false, hint: "Hakkımda sayfasında ve arama motoru verisinde kullanılır." }
           - { name: unvan, label: Unvan, widget: string }
           - { name: slogan, label: Ana sayfa başlığı, widget: string }
           - { name: kisaTanitim, label: Kısa tanıtım, widget: text }
           - { name: hakkimda, label: Hakkımda yazısı, widget: text, hint: "Paragrafları boş satırla ayır." }
           - { name: uzmanliklar, label: Uzmanlık alanları, widget: list }
           - { name: eposta, label: E-posta, widget: string, required: false }
+          - { name: web, label: Web sitesi / şirket adresi, widget: string, required: false }
           - { name: github, label: GitHub adresi, widget: string, required: false }
           - { name: linkedin, label: LinkedIn adresi, widget: string, required: false }
           - { name: instagram, label: Instagram adresi, widget: string, required: false }
