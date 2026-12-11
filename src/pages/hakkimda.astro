@@ -5,8 +5,9 @@ import profil from '../data/profil.json';
 const paragraflar = profil.hakkimda.split(/\n\s*\n/).filter(Boolean);
 const iletisim = [
   { ad: 'E-posta', deger: profil.eposta, url: profil.eposta ? `mailto:${profil.eposta}` : '' },
+  { ad: 'Web', deger: profil.web.replace(/^https?:\/\/(www\.)?/, ''), url: profil.web },
   { ad: 'GitHub', deger: profil.github.replace(/^https?:\/\//, ''), url: profil.github },
-  { ad: 'LinkedIn', deger: profil.linkedin.replace(/^https?:\/\//, ''), url: profil.linkedin },
+  { ad: 'LinkedIn', deger: profil.linkedin ? 'LinkedIn profilim' : '', url: profil.linkedin },
   { ad: 'Instagram', deger: profil.instagram.replace(/^https?:\/\//, ''), url: profil.instagram },
 ].filter((i) => i.url);
 ---

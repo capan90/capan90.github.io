@@ -14,9 +14,30 @@ const { proje } = Astro.props;
 const d = proje.data;
 const { Content, headings } = await render(proje);
 const icindekiler = headings.filter((h) => h.depth === 2);
+
+// Yapılandırılmış veri: indirilebilir uygulamalar için SoftwareApplication, diğerleri için CreativeWork.
+const adres = new URL(`/projeler/${proje.id}/`, Astro.site).href;
+const gorseller = [d.kapak, ...d.ekranlar.map((e) => e.gorsel)]
+  .filter((g): g is string => Boolean(g))
+  .map((g) => new URL(g, Astro.site).href);
+const yapisalVeri = {
+  '@type': d.indirUrl ? 'SoftwareApplication' : 'CreativeWork',
+  name: d.baslik,
+  description: d.ozet,
+  url: adres,
+  inLanguage: 'tr-TR',
+  ...(gorseller.length > 0 && { image: [...new Set(gorseller)] }),
+  ...(d.etiketler.length > 0 && { keywords: d.etiketler.join(', ') }),
+  author: { '@id': new URL('/#kisi', Astro.site).href },
+  ...(d.indirUrl && {
+    applicationCategory: 'BusinessApplication',
+    downloadUrl: d.indirUrl,
+    ...(d.platform && { operatingSystem: d.platform }),
+  }),
+};
 ---
 
-<Temel baslik={d.baslik} aciklama={d.ozet} gorsel={d.kapak ?? d.ekranlar[0]?.gorsel}>
+<Temel baslik={d.baslik} aciklama={d.ozet} gorsel={d.kapak ?? d.ekranlar[0]?.gorsel} yapisalVeri={yapisalVeri}>
   <article>
     <header class="kap bas">
       <a href="/projeler/" class="geri">← Projeler</a>
@@ -64,6 +85,12 @@ const icindekiler = headings.filter((h) => h.depth === 2);
       </div>
     </div>
   </article>
+  <script is:inline>
+    // Hareket azaltma tercihi olanlarda tanıtım videoları kendiliğinden oynamaz, kontrollerle başlatılır.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.demo-izgara video').forEach((v) => { v.pause(); v.removeAttribute('autoplay'); v.controls = true; });
+    }
+  </script>
 </Temel>
 
 <style>

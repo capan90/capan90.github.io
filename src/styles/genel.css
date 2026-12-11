@@ -96,3 +96,8 @@ hr { border: 0; border-top: 1px solid var(--cizgi); margin: 2.5rem 0; }
 .icerik li + li { margin-top: 0.3rem; }
 
 .ekran-okuyucu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Proje sayfalarındaki kısa, sessiz, döngülü tanıtım videoları (GIF yerine). */
+.demo-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.demo-izgara figure { margin: 0; }
+.demo-izgara video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey-2); }
