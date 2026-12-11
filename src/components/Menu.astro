@@ -1,5 +1,6 @@
 ---
 import profil from '../data/profil.json';
+import Logo from './Logo.astro';
 
 const baglantilar = [
   { yol: '/projeler/', ad: 'Projeler' },
@@ -12,9 +13,12 @@ const aktif = (b: string) => yol === b || yol.startsWith(b) || yol + '/' === b;
 
 <header class="ust">
   <nav class="kap ust-ic" aria-label="Ana menü">
-    <a href="/" class="logo">
-      <span class="logo-isaret" aria-hidden="true">{profil.ad.charAt(0)}</span>
-      <span>{profil.ad}</span>
+    <a href="/" class="logo" aria-label={`${profil.marka} ana sayfa`}>
+      <Logo boyut={36} />
+      <span class="logo-yazi">
+        <strong>{profil.marka}</strong>
+        {profil.markaAcilim && <small>{profil.markaAcilim}</small>}
+      </span>
     </a>
     <ul>
       {baglantilar.map((b) => (
@@ -34,14 +38,16 @@ const aktif = (b: string) => yol === b || yol.startsWith(b) || yol + '/' === b;
     border-bottom: 1px solid var(--cizgi);
   }
   .ust-ic { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-  .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--metin); text-decoration: none; font-size: 1.05rem; }
-  .logo-isaret { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--vurgu); color: var(--dugme-metin); font-size: 0.95rem; }
+  .logo { display: flex; align-items: center; gap: 0.65rem; color: var(--metin); text-decoration: none; }
+  .logo-yazi { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-yazi strong { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; }
+  .logo-yazi small { color: var(--metin-soluk); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em; }
   ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   ul a { display: block; padding: 0.4rem 0.75rem; border-radius: 999px; color: var(--metin-soluk); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
   ul a:hover { color: var(--metin); background: var(--yuzey-2); }
   ul a[aria-current='page'] { color: var(--metin); background: var(--yuzey-2); }
   @media (max-width: 480px) {
-    .logo > span:last-child { display: none; }
+    .logo-yazi small { display: none; }
     ul a { padding: 0.4rem 0.6rem; }
   }
 </style>
