@@ -4,7 +4,7 @@
   "unvan": "Bilgisayar mühendisi, yazılım geliştirici",
   "slogan": "İşletmelerin gerçek sorunlarına sade ve hızlı yazılımlar yapıyorum.",
   "kisaTanitim": "Masaüstü uygulamalar, otomasyon ve yapay zekâ destekli araçlar geliştiriyorum. Burada projelerimi, kurulum kılavuzlarını ve öğrendiklerimi paylaşıyorum.",
-  "hakkimda": "Merhaba, ben Murat Süleyman Çapan. Bilgisayar mühendisiyim ve 5 yıldır yazılım geliştiriyorum. E-ticaret satıcıları ve küçük işletmeler için iş akışını hızlandıran, sorunsuz çalışan yazılımlar yapıyorum.\n\nKariyerime kurumsal tarafta başladım: Kalyon Holding'de SAP ABAP geliştirici, ardından GoLive Yazılım'da SAP ABAP danışmanı olarak büyük ölçekli firmaların ERP geliştirmelerinde çalıştım. 2024'te Gaziantep'te Kodlio Yazılım'ı kurdum. Bugün masaüstü uygulamalar, veri işleme, ERP entegrasyonları ve yapay zekâ destekli araçlar geliştiriyorum.\n\nHasan Kalyoncu Üniversitesi Bilgisayar Mühendisliği mezunuyum. Gaziantep Üniversitesi'nde Ürün Geliştirme ve Tasarım Mühendisliği yüksek lisansına devam ediyorum. Amacım, sahadaki gerçek veriyle çalışan ve işletmeye doğrudan değer katan çözümler üretmek.\n\nBir fikrin, çözülmesini istediğin bir iş sorunun ya da PaketKanıt hakkında bir sorun varsa aşağıdaki adreslerden bana yazabilirsin.",
+  "hakkimda": "Merhaba, ben Murat Süleyman Çapan. Bilgisayar mühendisiyim ve 5 yıldır yazılım geliştiriyorum. İşletmelerin iş akışını hızlandıran, sorunsuz çalışan yazılımlar yapıyorum.\n\nKariyerime kurumsal tarafta başladım: Kalyon Holding'de SAP ABAP geliştirici, ardından GoLive Yazılım'da SAP ABAP danışmanı olarak büyük ölçekli firmaların ERP geliştirmelerinde çalıştım. Sonrasında Gaziantep'te Kodlio Yazılım'ın kurucu ortağı olarak yazılım geliştirme, veri işleme ve ERP entegrasyonları üzerine çalıştım.\n\nBugün işletmelerin yapay zekâya geçişinde danışmanlık yapıyorum: uzun soluklu, tekrarlı ya da karmaşık işleri yapay zekâya devretmelerine, doğru araçları seçip kendi süreçlerine oturtmalarına yardımcı oluyorum. Bunun yanında masaüstü uygulamalar, otomasyonlar ve yapay zekâ destekli araçlar geliştiriyorum.\n\nHasan Kalyoncu Üniversitesi Bilgisayar Mühendisliği mezunuyum. Gaziantep Üniversitesi'nde Ürün Geliştirme ve Tasarım Mühendisliği yüksek lisansına devam ediyorum. Yüksek lisans projemde RAG (belgeye dayalı yanıt üretimi) ve model ince ayarı (fine-tuning) üzerine çalışıyorum.\n\nBir fikrin ya da çözülmesini istediğin bir iş sorunun varsa aşağıdaki adreslerden bana yazabilirsin.",
   "uzmanliklar": [
     "C# / .NET",
     "WPF masaüstü",
@@ -15,8 +15,8 @@
     "Yapay zekâ ajanları ve prompt mühendisliği"
   ],
   "eposta": "muratsuleymancapan@gmail.com",
-  "web": "https://www.kodlio.com.tr",
-  "github": "https://github.com/capan90",
-  "linkedin": "",
+  "web": "",
+  "github": "",
+  "linkedin": "https://www.linkedin.com/in/murat-s%C3%BCleyman-%C3%A7apan-3836171a2/",
   "instagram": ""
 }
