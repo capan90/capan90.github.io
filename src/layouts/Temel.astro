@@ -59,6 +59,18 @@ const json = (veri: unknown) => JSON.stringify(veri).replace(/</g, '\\u003c');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Sayfa boyanmadan önce çalışır: kayıtlı tema seçimini uygular (yanıp sönme olmaz)
+      // ve kaydırınca beliren öğeler için 'js' sınıfını ekler.
+      (function () {
+        var kok = document.documentElement;
+        try {
+          var tema = localStorage.getItem('tema');
+          if (tema === 'acik' || tema === 'koyu') kok.dataset.tema = tema;
+        } catch (e) {}
+        if ('IntersectionObserver' in window) kok.classList.add('js');
+      })();
+    </script>
     <title>{tamBaslik}</title>
     <meta name="description" content={aciklama} />
     <link rel="canonical" href={adres} />
@@ -85,5 +97,21 @@ const json = (veri: unknown) => JSON.stringify(veri).replace(/</g, '\\u003c');
       <slot />
     </main>
     <AltBilgi />
+    <script is:inline>
+      // 'belir' sınıflı öğeler ekrana girince yumuşakça görünür; aynı anda girenler sırayla belirir.
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var izleyici = new IntersectionObserver(function (girdiler) {
+          var sira = 0;
+          girdiler.forEach(function (g) {
+            if (!g.isIntersecting) return;
+            g.target.style.animationDelay = Math.min(sira++, 6) * 70 + 'ms';
+            g.target.classList.add('gorundu');
+            izleyici.unobserve(g.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.belir').forEach(function (o) { izleyici.observe(o); });
+      })();
+    </script>
   </body>
 </html>

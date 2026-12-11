@@ -22,9 +22,31 @@ const aktif = (b: string) => yol === b || yol.startsWith(b) || yol + '/' === b;
           <a href={b.yol} aria-current={aktif(b.yol) ? 'page' : undefined}>{b.ad}</a>
         </li>
       ))}
+      <li>
+        <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Açık / koyu tema" title="Açık / koyu tema" hidden>
+          <svg class="ay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="gunes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
+      </li>
     </ul>
   </nav>
 </header>
+
+<script is:inline>
+  // Tema düğmesi: o an görünen temanın tersine geçer ve seçimi tarayıcıda saklar.
+  (function () {
+    var dugme = document.getElementById('tema-dugme');
+    if (!dugme) return;
+    dugme.hidden = false;
+    dugme.addEventListener('click', function () {
+      var kok = document.documentElement;
+      var simdiki = kok.dataset.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik');
+      var yeni = simdiki === 'koyu' ? 'acik' : 'koyu';
+      kok.dataset.tema = yeni;
+      try { localStorage.setItem('tema', yeni); } catch (e) {}
+    });
+  })();
+</script>
 
 <style>
   .ust {
@@ -36,7 +58,8 @@ const aktif = (b: string) => yol === b || yol.startsWith(b) || yol + '/' === b;
   .ust-ic { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
   .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--metin); text-decoration: none; font-size: 1.05rem; }
   .logo-isaret { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--vurgu); color: var(--dugme-metin); font-size: 0.95rem; }
-  ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  ul { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  li:last-child { margin-left: 0.35rem; }
   ul a { display: block; padding: 0.4rem 0.75rem; border-radius: 999px; color: var(--metin-soluk); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
   ul a:hover { color: var(--metin); background: var(--yuzey-2); }
   ul a[aria-current='page'] { color: var(--metin); background: var(--yuzey-2); }

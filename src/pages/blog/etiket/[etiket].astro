@@ -1,0 +1,46 @@
+---
+// Tek etiketin sayfası: o etiketi taşıyan blog yazıları.
+import Temel from '../../../layouts/Temel.astro';
+import YaziSatiri from '../../../components/YaziSatiri.astro';
+import { etiketleriGetir } from '../../../lib/yardimci';
+
+export async function getStaticPaths() {
+  const etiketler = await etiketleriGetir();
+  return etiketler.map((etiket) => ({ params: { etiket: etiket.yol }, props: { etiket, etiketler } }));
+}
+
+const { etiket, etiketler } = Astro.props;
+const aciklama = `“${etiket.ad}” etiketli ${etiket.yazilar.length} yazı.`;
+---
+
+<Temel baslik={`${etiket.ad} yazıları`} aciklama={aciklama}>
+  <section class="kap-dar ust-bosluk">
+    <a href="/blog/" class="geri">← Blog</a>
+    <h1>{etiket.ad}</h1>
+    <p class="soluk aciklama">{aciklama}</p>
+    {etiket.yazilar.map((y) => <YaziSatiri yazi={y} />)}
+
+    {etiketler.length > 1 && (
+      <>
+        <h2>Diğer etiketler</h2>
+        <ul class="etiketler">
+          {etiketler.filter((e) => e.yol !== etiket.yol).map((e) => (
+            <li><a href={`/blog/etiket/${e.yol}/`}>{e.ad} <span>{e.yazilar.length}</span></a></li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+</Temel>
+
+<style>
+  .ust-bosluk { padding-top: 2.5rem; }
+  .geri { text-decoration: none; font-size: 0.92rem; color: var(--metin-soluk); }
+  h1 { margin-top: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 3rem; }
+  .aciklama { font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .etiketler a { display: block; font-size: 0.85rem; color: var(--metin-soluk); background: var(--yuzey-2); padding: 0.15rem 0.6rem; border-radius: 6px; text-decoration: none; }
+  .etiketler a:hover { color: var(--vurgu); }
+  .etiketler span { opacity: 0.7; }
+</style>
