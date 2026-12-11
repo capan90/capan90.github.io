@@ -12,7 +12,7 @@ const yil = new Date().getFullYear();
 
 <footer class="alt">
   <div class="kap alt-ic">
-    <p>© {yil} {profil.ad}</p>
+    <p>© {yil} {profil.marka}{profil.markaAcilim && ` · ${profil.markaAcilim}`}</p>
     <ul>
       {sosyal.map((s) => <li><a href={s.url} rel="me noopener">{s.ad}</a></li>)}
       <li><a href="/rss.xml">RSS</a></li>

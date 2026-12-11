@@ -92,6 +92,8 @@ collections:
         fields:
           - { name: ad, label: Ad, widget: string }
           - { name: tamAd, label: Tam ad, widget: string, required: false, hint: "Hakkımda sayfasında ve arama motoru verisinde kullanılır." }
+          - { name: marka, label: Marka adı, widget: string, hint: "Menüde logonun yanında ve alt bilgide görünür." }
+          - { name: markaAcilim, label: Marka açılımı, widget: string, required: false, hint: "Logonun altındaki küçük slogan satırı." }
           - { name: unvan, label: Unvan, widget: string }
           - { name: slogan, label: Ana sayfa başlığı, widget: string }
           - { name: kisaTanitim, label: Kısa tanıtım, widget: text }
