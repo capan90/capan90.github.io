@@ -6,7 +6,7 @@ const { proje } = Astro.props;
 const { baslik, ozet, durum, platform, kapak, etiketler } = proje.data;
 ---
 
-<a class="kart" href={`/projeler/${proje.id}/`}>
+<a class="kart belir" href={`/projeler/${proje.id}/`}>
   <div class="kapak">
     {kapak ? <img src={kapak} alt="" loading="lazy" /> : <span aria-hidden="true">{baslik.charAt(0)}</span>}
   </div>
