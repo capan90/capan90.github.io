@@ -20,8 +20,10 @@
   color-scheme: light dark;
 }
 
+/* Koyu tema iki yoldan açılır: cihaz ayarı (kullanıcı açık temayı seçmediyse) ya da menüdeki tema düğmesi.
+   İki bloktaki değerler aynı tutulmalı. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema='acik']) {
     --zemin: #141311;
     --yuzey: #1c1b18;
     --yuzey-2: #24221f;
@@ -36,6 +38,24 @@
     --golge: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
   }
 }
+
+:root[data-tema='koyu'] {
+  --zemin: #141311;
+  --yuzey: #1c1b18;
+  --yuzey-2: #24221f;
+  --metin: #eeebe5;
+  --metin-soluk: #a7a196;
+  --cizgi: #33302b;
+  --vurgu: #fb923c;
+  --vurgu-koyu: #fdba74;
+  --vurgu-zemin: #2a1a10;
+  --basari: #4ade80;
+  --dugme-metin: #1d1c1a;
+  --golge: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+:root[data-tema='acik'] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -101,3 +121,29 @@ hr { border: 0; border-top: 1px solid var(--cizgi); margin: 2.5rem 0; }
 .demo-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .demo-izgara figure { margin: 0; }
 .demo-izgara video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey-2); }
+
+/* Tema düğmesi (menüde). Açık temada ay, koyu temada güneş simgesi görünür. */
+.tema-dugme { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--cizgi); background: transparent; color: var(--metin-soluk); cursor: pointer; padding: 0; }
+.tema-dugme[hidden] { display: none; }
+.tema-dugme:hover { color: var(--metin); background: var(--yuzey-2); }
+.tema-dugme .gunes { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='acik']) .tema-dugme .gunes { display: block; }
+  :root:not([data-tema='acik']) .tema-dugme .ay { display: none; }
+}
+:root[data-tema='koyu'] .tema-dugme .gunes { display: block; }
+:root[data-tema='koyu'] .tema-dugme .ay { display: none; }
+
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+
+/* Hafif hareket: sayfalar arası yumuşak geçiş ve kaydırınca beliren öğeler.
+   Yalnızca hareket azaltma tercihi olmayan cihazlarda; betik çalışmazsa içerik olduğu gibi görünür. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .js .belir:not(.gorundu) { opacity: 0; }
+  .js .belir.gorundu { animation: belir 0.5s ease backwards; }
+}
+@keyframes belir {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
