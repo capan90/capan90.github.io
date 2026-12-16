@@ -19,7 +19,7 @@ ekranlar:
     aciklama: Eğik, buruşuk ya da uzaktaki etiket bile kamerayla okunur.
   - gorsel: /gorseller/projeler/paketkanit/kurtarilan.webp
     aciklama: İadeler sayfası. Kanıtla kurtarılan tutar tek bakışta (örnek veri).
-indirUrl: https://github.com/capan90/PaketKanit-Surumler/releases/download/v0.2.0-faz2.8/PaketKanit-faz2-Setup.exe
+indirUrl: https://github.com/capan90/PaketKanit-Surumler/releases/download/v0.2.0-faz2.10/PaketKanit-faz2-Setup.exe
 indirEtiket: Windows için indir
 indirNot: Ücretsiz deneme kurulumu. Uygulama açılışta güncellemeleri kendisi indirir. Kullanım için lisans anahtarı gerekir; lisanssız da tanıtım modunda örnek verilerle denenebilir.
 ---
