@@ -6,7 +6,7 @@ interface Props { yazi: CollectionEntry<'blog'> }
 const { yazi } = Astro.props;
 ---
 
-<article class="satir">
+<article class="satir belir">
   <time datetime={yazi.data.tarih.toISOString()} class="soluk">{tarihYaz(yazi.data.tarih)}</time>
   <div>
     <h3><a href={`/blog/${yazi.id}/`}>{yazi.data.baslik}</a>{yazi.data.taslak && <span class="rozet">Taslak</span>}</h3>
