@@ -1,0 +1,12 @@
+---
+// MesaiPas destek sayfası. App Store kaydında "Support URL" olarak kullanılır:
+// adres değişmemeli. Menüde ve ana sayfada bilerek bağlantısı yok. Metin: _destek.html
+import MesaiPasBelgesi from '../../components/MesaiPasBelgesi.astro';
+import metin from './_destek.html?raw';
+---
+
+<MesaiPasBelgesi
+  baslik="MesaiPas Destek"
+  aciklama="MesaiPas uygulaması için destek ve sık sorulanlar. MesaiPas app support."
+  metin={metin}
+/>
