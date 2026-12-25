@@ -1,0 +1,32 @@
+---
+// MesaiPas'ın mağaza kayıtlarına bağlı metin sayfalarının (gizlilik, destek) ortak görünümü.
+// Metin ham HTML olarak gelir; böylece e-postanın karakter kodları (&#...;) korunur.
+import Temel from '../layouts/Temel.astro';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+  /** <hr> öncesi Türkçe, sonrası İngilizce bölüm. */
+  metin: string;
+}
+
+const { baslik, aciklama, metin } = Astro.props;
+const [turkce, ingilizce] = metin.split('<hr>');
+---
+
+<Temel baslik={baslik} aciklama={aciklama}>
+  <article class="kap-dar belge">
+    <Fragment set:html={turkce} />
+    <hr />
+    <div lang="en"><Fragment set:html={ingilizce} /></div>
+  </article>
+</Temel>
+
+<style>
+  .belge { padding-top: 3.5rem; overflow-wrap: break-word; }
+  .belge :global(h1) { font-size: clamp(1.7rem, 3vw + 1rem, 2.4rem); }
+  .belge :global(h2) { font-size: 1.3rem; }
+  .belge :global(.muted) { color: var(--metin-soluk); font-size: 0.92rem; }
+  .belge :global(li + li) { margin-top: 0.3rem; }
+  .belge hr { margin: 3.5rem 0 3rem; }
+</style>

@@ -1,30 +1,12 @@
 ---
 // MesaiPas gizlilik politikası. App Store ve Google Play kayıtları bu adrese bağlanır:
-// adres değişmemeli. Menüde ve ana sayfada bilerek bağlantısı yok.
-// Metin _gizlilik.html içinde ham tutulur; böylece e-postanın karakter kodları (&#...;) korunur.
-import Temel from '../../layouts/Temel.astro';
+// adres değişmemeli. Menüde ve ana sayfada bilerek bağlantısı yok. Metin: _gizlilik.html
+import MesaiPasBelgesi from '../../components/MesaiPasBelgesi.astro';
 import metin from './_gizlilik.html?raw';
-
-// <hr> öncesi Türkçe, sonrası İngilizce bölüm.
-const [turkce, ingilizce] = metin.split('<hr>');
 ---
 
-<Temel
+<MesaiPasBelgesi
   baslik="MesaiPas Gizlilik Politikası"
   aciklama="MesaiPas uygulamasının gizlilik politikası. MesaiPas app privacy policy."
->
-  <article class="kap-dar politika">
-    <Fragment set:html={turkce} />
-    <hr />
-    <div lang="en"><Fragment set:html={ingilizce} /></div>
-  </article>
-</Temel>
-
-<style>
-  .politika { padding-top: 3.5rem; overflow-wrap: break-word; }
-  .politika :global(h1) { font-size: clamp(1.7rem, 3vw + 1rem, 2.4rem); }
-  .politika :global(h2) { font-size: 1.3rem; }
-  .politika :global(.muted) { color: var(--metin-soluk); font-size: 0.92rem; }
-  .politika :global(li + li) { margin-top: 0.3rem; }
-  .politika hr { margin: 3.5rem 0 3rem; }
-</style>
+  metin={metin}
+/>
